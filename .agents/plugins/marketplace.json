@@ -1,0 +1,20 @@
+{
+  "name": "lklk",
+  "interface": {
+    "displayName": "LKLK"
+  },
+  "plugins": [
+    {
+      "name": "lklk-mcp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lklk-mcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

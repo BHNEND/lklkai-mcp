@@ -1,0 +1,29 @@
+{
+  "name": "lklk-mcp",
+  "version": "0.3.4",
+  "description": "Generate images, video and audio with LKLK models through an authorized account.",
+  "author": {
+    "name": "LKLK",
+    "url": "https://app.lklk.ai/"
+  },
+  "homepage": "https://app.lklk.ai/mcp",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "LKLK MCP",
+    "shortDescription": "Generate images, video, audio",
+    "longDescription": "Use LKLK models to generate images, video and audio from your AI assistant. Read available models, channels and parameters, upload local files to your personal asset library as references, and check generation results. Connect your LKLK account through OAuth. Generation follows your website point consumption priority, using personal points or your allocated team allowance with separate team spending authorization. The assistant explains settings, cost and payment sources in the chat and submits only after you agree. Personal assets only; no deletion or team administration.",
+    "developerName": "LKLK",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "How many points do I have, and which image models are available?",
+      "Compare image models and channels, then show me the settings and point cost before generating."
+    ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  }
+}

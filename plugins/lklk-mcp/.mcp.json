@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lklk": {
+      "type": "http",
+      "url": "https://app.lklk.ai/api/mcp"
+    }
+  }
+}
