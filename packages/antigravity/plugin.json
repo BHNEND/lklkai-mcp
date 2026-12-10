@@ -1,0 +1,18 @@
+{
+  "name": "lklk-mcp",
+  "displayName": "LKLK MCP",
+  "version": "0.3.4",
+  "description": "Connect your LKLK account via OAuth to inspect models and balances, upload local reference files, and generate images, video, and audio after confirming point costs.",
+  "author": {
+    "name": "LKLK",
+    "url": "https://app.lklk.ai/"
+  },
+  "homepage": "https://app.lklk.ai/mcp",
+  "repository": "https://github.com/BHNEND/lklkai-mcp",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "我有多少积分？现在有哪些图片和视频模型可以用？",
+    "帮我对比可用图片模型和渠道参数，先给出报价不生成",
+    "用桌面上的 product.png 做参考图，生成两张白底产品图"
+  ]
+}

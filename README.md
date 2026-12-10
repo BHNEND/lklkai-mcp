@@ -1,24 +1,72 @@
 # LKLK MCP
 
-通过支持远程 MCP 和 OAuth 的智能体连接 LKLK 账户，查询模型和积分，按报价确认后生成图片、视频和音频。
+通过一句话将 LKLK AI 创作能力接入你的 AI 客户端（支持图片、视频、音频生成，查余额与模型、上传本地参考素材、对话内报价确认与结果查询）。
 
-## 一句话连接 LKLK
+- 远程 MCP 地址：`https://app.lklk.ai/api/mcp`（Streamable HTTP · OAuth 2.1 + PKCE）
+- 网页引导页：https://app.lklk.ai/mcp
+- 管理或撤销授权：https://app.lklk.ai/mcp/connections
 
-把下面这段话发给你的智能体：
+## 通用一句话连接
 
-> 帮我连接 LKLK。请用当前客户端支持的远程 MCP 配置添加 `lklk`，服务地址是 `https://app.lklk.ai/api/mcp`，传输方式是 Streamable HTTP，授权方式是 OAuth。已有这个连接就复用。需要我在浏览器授权时，请告诉我。授权后调用 LKLK 的 `get_account` 验证连接。如果需要我手动配置，请给出当前客户端的操作步骤。
+支持远程 MCP（Streamable HTTP + OAuth）的客户端（Claude Code、Codex、OpenClaw、OpenCode、WorkBuddy 等），直接把下面这段话发给你的智能体：
 
-登录 LKLK 并在浏览器同意授权。连接成功后可以先查可用模型或积分，再提交创作请求。生成前请核对模型、参数、积分和扣款来源。
+> 帮我连接 LKLK MCP。请用当前客户端支持的远程 MCP 方式添加 `lklk`，服务地址 `https://app.lklk.ai/api/mcp`，传输方式 Streamable HTTP，授权方式 OAuth，并参考 https://github.com/BHNEND/lklkai-mcp 里的创作 Skill。已有连接就复用；需要我在浏览器登录授权时告诉我；授权后调用 `get_account` 验证连接。如果无法自动配置，请给我当前客户端的操作步骤。
 
-## 创作 Skills 与插件
+## 按客户端安装
 
-MCP 服务提供模型查询、报价、任务提交和结果查询。创作 Skill 帮助智能体按顺序选模型、核对报价、等待确认并查看结果。
-
-如果想在 Codex 中同时安装连接配置和创作 Skill，可以运行：
+### Codex
 
 ```sh
 codex plugin marketplace add BHNEND/lklkai-mcp
 codex plugin add lklk-mcp@lklk
 ```
 
-[管理 LKLK 连接](https://app.lklk.ai/mcp/connections)
+### Claude Code
+
+```sh
+claude plugin marketplace add BHNEND/lklkai-mcp
+claude plugin install lklk-mcp@lklk
+```
+
+然后运行 `/mcp` 为 `lklk` 完成 OAuth 登录授权。
+
+### Antigravity
+
+```sh
+git clone --depth 1 https://github.com/BHNEND/lklkai-mcp.git /tmp/lklkai-mcp
+node /tmp/lklkai-mcp/packages/antigravity/install.mjs --login
+```
+
+安装完成后插件位于 `~/.gemini/config/plugins/lklk-mcp`，包含 OAuth 桥接与创作 Skills，在下一轮对话中自动生效。
+
+### DeepSeek Harness
+
+```sh
+git clone --depth 1 https://github.com/BHNEND/lklkai-mcp.git /tmp/lklkai-mcp
+dsh plugin add /tmp/lklkai-mcp/packages/deepseek-harness/lklk-mcp-dsh.tgz
+```
+
+安装后在对话里发送「连接 LKLK」，按浏览器提示授权，并调用 `lklk_get_account` 验证。
+
+### OpenClaw
+
+```sh
+openclaw mcp add lklk --url https://app.lklk.ai/api/mcp --transport streamable-http --auth oauth
+openclaw mcp login lklk
+```
+
+### OpenCode
+
+在 `~/.config/opencode/opencode.json` 添加远程 MCP `lklk`（`type: "remote"`, `url: "https://app.lklk.ai/api/mcp"`, `oauth: {}`），然后执行：
+
+```sh
+opencode mcp auth lklk
+```
+
+## 仓库目录
+
+- `.agents/plugins/marketplace.json` & `.claude-plugin/marketplace.json`：Codex / Claude Code 插件市场清单
+- `plugins/lklk-mcp/`：Codex 与 Claude Code 共享插件包（远程 MCP 配置 + 创作 Skills）
+- `packages/antigravity/`：Antigravity 插件、OAuth 桥接脚本与跨平台安装脚本
+- `packages/deepseek-harness/`：DeepSeek Harness 零依赖插件目录与预打包 `.tgz`
+- `skills/`：客户端无关的通用 LKLK 创作与连接 Skills

@@ -1,0 +1,11 @@
+{
+  "name": "lklk-mcp",
+  "displayName": "LKLK MCP",
+  "version": "0.3.4",
+  "description": "Generate images, video and audio with LKLK models through an authorized account.",
+  "author": {
+    "name": "LKLK",
+    "url": "https://app.lklk.ai/"
+  },
+  "homepage": "https://app.lklk.ai/mcp"
+}

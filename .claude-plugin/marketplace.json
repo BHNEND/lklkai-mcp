@@ -1,0 +1,16 @@
+{
+  "name": "lklk",
+  "description": "Official LKLK MCP plugin and creative skills for AI assistants.",
+  "owner": {
+    "name": "LKLK",
+    "url": "https://app.lklk.ai/"
+  },
+  "plugins": [
+    {
+      "name": "lklk-mcp",
+      "source": "./plugins/lklk-mcp",
+      "description": "Generate images, video and audio with LKLK models through an authorized account.",
+      "version": "0.3.4"
+    }
+  ]
+}
