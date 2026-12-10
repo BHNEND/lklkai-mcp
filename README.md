@@ -63,10 +63,20 @@ openclaw mcp login lklk
 opencode mcp auth lklk
 ```
 
+### WorkBuddy
+
+```sh
+git clone --depth 1 https://github.com/BHNEND/lklkai-mcp.git /tmp/lklkai-mcp
+node /tmp/lklkai-mcp/packages/workbuddy/install.mjs --login
+```
+
+自动将本地 `stdio` OAuth 桥接合并写入 `~/.workbuddy/mcp.json`，安装创作 Skill 到 `~/.workbuddy/skills/lklk-creative-workflow`，并弹出浏览器完成 LKLK 授权。
+
 ## 仓库目录
 
 - `.agents/plugins/marketplace.json` & `.claude-plugin/marketplace.json`：Codex / Claude Code 插件市场清单
 - `plugins/lklk-mcp/`：Codex 与 Claude Code 共享插件包（远程 MCP 配置 + 创作 Skills）
 - `packages/antigravity/`：Antigravity 插件、OAuth 桥接脚本与跨平台安装脚本
+- `packages/workbuddy/`：WorkBuddy 本地 `stdio` OAuth 桥接与跨平台安装脚本
 - `packages/deepseek-harness/`：DeepSeek Harness 零依赖插件目录与预打包 `.tgz`
 - `skills/`：客户端无关的通用 LKLK 创作与连接 Skills
