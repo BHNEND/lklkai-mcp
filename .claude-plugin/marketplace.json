@@ -9,8 +9,8 @@
     {
       "name": "lklk-mcp",
       "source": "./plugins/lklk-mcp",
-      "description": "Generate images, video and audio with LKLK models through an authorized account.",
-      "version": "0.3.4"
+      "description": "Generate images, video and audio with LKLK models and organize personal assets through an authorized account.",
+      "version": "0.3.5"
     }
   ]
 }

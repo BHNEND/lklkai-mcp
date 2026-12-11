@@ -1,7 +1,7 @@
 {
   "name": "lklk-dsh-plugin",
-  "version": "0.3.4",
-  "description": "Generate images, video and audio with LKLK models through an authorized account.",
+  "version": "0.3.5",
+  "description": "Generate images, video and audio with LKLK models and organize personal assets through an authorized account.",
   "icon": "./icon.svg",
   "homepage": "https://app.lklk.ai/mcp",
   "author": {

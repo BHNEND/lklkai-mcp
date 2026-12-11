@@ -1,8 +1,8 @@
 {
   "name": "lklk-mcp",
   "displayName": "LKLK MCP",
-  "version": "0.3.4",
-  "description": "Connect your LKLK account via OAuth to inspect models and balances, upload local reference files, and generate images, video, and audio after confirming point costs.",
+  "version": "0.3.5",
+  "description": "Connect your LKLK account via OAuth to inspect models and balances, organize personal asset projects and folders, upload local reference files, and generate images, video, and audio after confirming point costs.",
   "author": {
     "name": "LKLK",
     "url": "https://app.lklk.ai/"
@@ -12,6 +12,7 @@
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "我有多少积分？现在有哪些图片和视频模型可以用？",
+    "看看我的个人资产库空间占用和项目结构，把今天未归档的生成图按主题归档到新项目",
     "帮我对比可用图片模型和渠道参数，先给出报价不生成",
     "用桌面上的 product.png 做参考图，生成两张白底产品图"
   ]

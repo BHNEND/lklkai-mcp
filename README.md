@@ -1,6 +1,6 @@
 # LKLK MCP
 
-通过一句话将 LKLK AI 创作能力接入你的 AI 客户端（支持图片、视频、音频生成，查余额与模型、上传本地参考素材、对话内报价确认与结果查询）。
+通过一句话将 LKLK AI 创作与个人资产管理能力接入你的 AI 客户端（支持图片/视频/音频生成、个人资产库项目整理与回收站管理、余额与模型查询、本地参考素材上传、对话内报价确认与结果查询）。
 
 - 远程 MCP 地址：`https://app.lklk.ai/api/mcp`（Streamable HTTP · OAuth 2.1 + PKCE）
 - 网页引导页：https://app.lklk.ai/mcp
@@ -71,6 +71,17 @@ node /tmp/lklkai-mcp/packages/workbuddy/install.mjs --login
 ```
 
 自动将本地 `stdio` OAuth 桥接合并写入 `~/.workbuddy/mcp.json`，安装创作 Skill 到 `~/.workbuddy/skills/lklk-creative-workflow`，并弹出浏览器完成 LKLK 授权。
+
+## 支持的工具与能力
+
+- **账号与模型**：`get_account`（余额与团队分配额度）、`list_models`、`get_model`
+- **个人资产库与空间管理**（仅个人空间，**不开放**清空回收站、删除项目等永久删除操作）：
+  - `get_asset_workspace`：查看项目列表、文件夹目录树、资产计数、配额/已用/剩余空间、画布占用明细、回收站汇总与自动清理策略
+  - `list_project_assets` / `list_assets` / `get_asset`：按范围（全部/上传/生成/未归档/回收站/项目/文件夹）浏览和筛选资产，返回用于整理的 `identity` 与可直接传给生图的 `reference`（注意 `scope="project"` 仅查项目根目录，文件夹内请传 `scope="folder"` 与 `folderId`）
+  - `create_asset_project` / `update_asset_project`、`create_asset_folder` / `update_asset_folder`：新建与调整项目及多级文件夹（归档进项目即受持久化保护，免于超容/过期淘汰）
+  - `move_assets` / `unassign_assets` / `rename_asset`：批量归档到项目或文件夹、移出项目到未归档、重命名
+  - `trash_assets` / `restore_assets`：批量移入 72 小时可恢复回收站（立即释放空间配额）或从回收站恢复
+- **本地上传与生成**：`create_upload`、`complete_upload`、`prepare_generation`、`submit_generation`、`get_generation_task`、`get_generation_tasks`
 
 ## 仓库目录
 
